@@ -66,7 +66,7 @@ curl http://$(terraform -chdir=terraform output -raw public_ip)/api
 ```
 ArgoCD https://localhost:8080 (user `admin`) · Grafana http://localhost:3000 (user `admin`) · Prometheus http://localhost:9090. Passwords are printed at the end of `bootstrap.sh`.
 
-## Collect your evidence (use your own numbers on the resume)
+## Collect your evidence 
 1. **HPA 1 → 4 replicas:** `scripts/loadtest.sh` runs `hey` for 3 minutes and records `kubectl get hpa -w` to `hpa-watch.log`. Screenshot the output and the Grafana "Kubernetes / Compute Resources / Namespace (Pods)" dashboard.
 2. **Push → deployed time:** edit something under `services/`, `git push`, then immediately run `scripts/measure-deploy.sh`. Repeat 3 times and record the results.
 3. **Alerts:** `for i in $(seq 200); do curl -s -o /dev/null http://<IP>/api/error; done` should trigger `HighErrorRate` (Prometheus → Alerts). Scale the deployment to 0 for `ServiceDown`.
