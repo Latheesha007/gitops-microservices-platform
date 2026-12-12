@@ -1,0 +1,28 @@
+# Trimmed for a single small node.
+alertmanager:
+  enabled: false   # alerts still fire and are visible in Prometheus/Grafana; enable to route notifications
+
+grafana:
+  enabled: true
+
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    # Pick up ServiceMonitors / PrometheusRules from every namespace
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+
+# k3s embeds these components, so the default scrape targets would just show as down
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false

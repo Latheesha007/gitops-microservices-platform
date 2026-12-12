@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.terraform.lock.hcl.bak
+kubeconfig
+hpa-watch.log
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/

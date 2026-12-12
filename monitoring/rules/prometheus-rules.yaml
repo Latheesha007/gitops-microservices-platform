@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: apps-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: apps.rules
+      rules:
+        - alert: ServiceDown
+          expr: kube_deployment_status_replicas_available{namespace="apps"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.deployment }} has no available replicas"
+
+        - alert: HighErrorRate
+          expr: |
+            sum by (job) (rate(http_requests_total{namespace="apps",status=~"5.."}[5m]))
+            /
+            sum by (job) (rate(http_requests_total{namespace="apps"}[5m])) > 0.05
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.job }}: more than 5% of requests are failing"
+
+        - alert: PodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total{namespace="apps"}[15m]) > 3
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod {{ $labels.pod }} is restarting repeatedly"
+
+        - alert: HighCPU
+          expr: |
+            sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="apps",container!=""}[5m]))
+            /
+            sum by (pod) (kube_pod_container_resource_limits{namespace="apps",resource="cpu"}) > 0.9
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.pod }} is using over 90% of its CPU limit"

@@ -1,0 +1,7 @@
+image:
+  repository: ghcr.io/YOUR_GITHUB_USER/gitops-api
+  tag: "initial"   # CI overwrites this on every push
+
+ingress:
+  enabled: true
+  path: /api

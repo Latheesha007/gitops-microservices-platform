@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/YOUR_GITHUB_USER/gitops-worker
+  tag: "initial"   # CI overwrites this on every push
+
+env:
+  API_URL: http://api.apps.svc.cluster.local/api
+  POLL_INTERVAL_SECONDS: "5"
+
+ingress:
+  enabled: false
